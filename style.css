@@ -1,1 +1,746 @@
 
+/* =========================================
+   基本設定・木目調ダークカラーパレット
+========================================= */
+:root {
+  --bg-base: #362C26;         /* ベース背景：淡いダークウッド */
+  --bg-card: #463931;         /* カード背景：ウォームブラウン */
+  --bg-card-light: #52433A;   /* 強調ボックス背景 */
+  --text-main: #F3ECE4;       /* メイン文字：クリームアイボリー */
+  --text-sub: #D6C9BC;        /* サブ文字：ベージュグレー */
+  --accent-wood: #C99A6B;     /* アクセント：キャメル・ナチュラルウッド */
+  --accent-wood-hover: #DDA976;
+  --accent-green: #7D9278;    /* 差し色：フォレストグリーン */
+  --border-wood: rgba(201, 154, 107, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Zen Maru Gothic', "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-base);
+  /* 繊細な木目調の質感をCSSグラデーションで表現 */
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 2px,
+      transparent 2px,
+      transparent 12px
+    ),
+    linear-gradient(180deg, #3A2F29 0%, #322822 100%);
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a,
+button {
+  font-family: inherit;
+  transition: opacity 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================
+   レイアウト共通パーツ
+========================================= */
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 80px 0;
+  scroll-margin-top: 74px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-en {
+  display: block;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 0.9rem;
+  color: var(--accent-wood);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  position: relative;
+  display: inline-block;
+  padding-bottom: 12px;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 2px;
+  background-color: var(--accent-wood);
+  border-radius: 2px;
+}
+
+/* スクロール表示アニメーション */
+.fade-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   ヘッダー
+========================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(45, 36, 31, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-wood);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-logo {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-logo span {
+  font-size: 0.75rem;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  color: var(--accent-wood);
+  border: 1px solid var(--accent-wood);
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+}
+
+.nav-list a {
+  font-size: 0.95rem;
+  color: var(--text-sub);
+  padding: 8px 4px;
+}
+
+.nav-list a:hover {
+  color: var(--accent-wood);
+}
+
+/* ハンバーガーボタン（PCでは非表示） */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--border-wood);
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-main);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================
+   メインビジュアル (FV)
+========================================= */
+.hero {
+  position: relative;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  background-image:
+    linear-gradient(rgba(36, 28, 24, 0.58), rgba(45, 36, 31, 0.78)),
+    url('https://cdn.pakutaso.com/shared/img/thumb/ogasuta458A8401_TP_V.jpg');
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid var(--border-wood);
+}
+
+.hero-content {
+  max-width: 720px;
+  padding: 36px 28px;
+  background-color: rgba(45, 36, 31, 0.6);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border-wood);
+  border-radius: 16px;
+}
+
+.hero-sub {
+  color: var(--accent-wood);
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 2.2rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.hero-text {
+  color: var(--text-sub);
+  font-size: 1rem;
+  margin-bottom: 28px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent-wood);
+  color: #2B211B;
+  font-weight: 700;
+  padding: 14px 32px;
+  min-height: 48px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-wood-hover);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   お店の紹介 (Concept)
+========================================= */
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.concept-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.concept-images img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border-wood);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.concept-images img:first-child {
+  transform: translateY(-12px);
+}
+
+.concept-images img:last-child {
+  transform: translateY(12px);
+}
+
+.concept-body {
+  background-color: var(--bg-card);
+  padding: 36px;
+  border-radius: 16px;
+  border: 1px solid var(--border-wood);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.concept-lead {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.35rem;
+  color: var(--accent-wood);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.concept-body p {
+  margin-bottom: 16px;
+  color: var(--text-main);
+}
+
+.concept-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   メニュー (Menu)
+========================================= */
+.menu-section {
+  background-color: rgba(38, 30, 26, 0.55);
+  border-top: 1px solid var(--border-wood);
+  border-bottom: 1px solid var(--border-wood);
+}
+
+.menu-showcase {
+  margin-bottom: 44px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-wood);
+  position: relative;
+  height: 260px;
+}
+
+.menu-showcase img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-showcase-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 24px;
+  background: linear-gradient(transparent, rgba(32, 24, 20, 0.88));
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.menu-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-wood);
+  border-radius: 14px;
+  padding: 28px 24px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.menu-category {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.25rem;
+  color: var(--accent-wood);
+  border-bottom: 1px dashed var(--border-wood);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-category span {
+  font-size: 0.8rem;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  color: var(--text-sub);
+}
+
+.menu-list {
+  list-style: none;
+}
+
+.menu-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.menu-list li::before {
+  content: "●";
+  font-size: 0.55rem;
+  color: var(--accent-green);
+}
+
+/* =========================================
+   店舗・アクセス案内 (Access & Info)
+========================================= */
+.access-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: stretch;
+}
+
+.info-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-wood);
+  border-radius: 16px;
+  padding: 36px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.info-table th,
+.info-table td {
+  padding: 14px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  vertical-align: top;
+}
+
+.info-table tr:last-child th,
+.info-table tr:last-child td {
+  border-bottom: none;
+}
+
+.info-table th {
+  width: 32%;
+  color: var(--accent-wood);
+  font-weight: 500;
+}
+
+.floor-badge {
+  display: inline-block;
+  background-color: var(--accent-green);
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 2px 10px;
+  border-radius: 12px;
+  margin-top: 4px;
+}
+
+.map-wrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-wood);
+  min-height: 320px;
+  background-color: var(--bg-card);
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+  filter: contrast(0.95) brightness(0.92);
+}
+
+/* =========================================
+   お問い合わせ (Contact)
+========================================= */
+.contact-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-wood);
+  border-radius: 16px;
+  padding: 48px 28px;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.contact-text {
+  margin-bottom: 28px;
+  color: var(--text-sub);
+}
+
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-mail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--accent-wood);
+  color: #2B211B;
+  font-weight: 700;
+  padding: 16px 32px;
+  border-radius: 40px;
+  font-size: 1.02rem;
+  min-height: 52px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.btn-mail:hover {
+  background-color: var(--accent-wood-hover);
+  transform: translateY(-2px);
+}
+
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-card-light);
+  color: var(--text-main);
+  font-weight: 500;
+  padding: 16px 24px;
+  border-radius: 40px;
+  font-size: 0.95rem;
+  min-height: 52px;
+  border: 1px solid var(--border-wood);
+  cursor: pointer;
+}
+
+.btn-copy:hover {
+  border-color: var(--accent-wood);
+  color: var(--accent-wood);
+}
+
+.mail-address-display {
+  margin-top: 18px;
+  font-size: 0.95rem;
+  color: var(--text-sub);
+  word-break: break-all;
+}
+
+.copy-status {
+  margin-top: 8px;
+  min-height: 22px;
+  font-size: 0.9rem;
+  color: var(--accent-wood);
+}
+
+/* =========================================
+   フッター
+========================================= */
+.site-footer {
+  background-color: #28201B;
+  border-top: 1px solid var(--border-wood);
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--text-sub);
+  font-size: 0.85rem;
+}
+
+.footer-logo {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.3rem;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.footer-copy {
+  margin-top: 12px;
+}
+
+/* =========================================
+   タブレット対応 (600px 〜 1023px)
+========================================= */
+@media (max-width: 1023px) {
+  .concept-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .concept-images img:first-child,
+  .concept-images img:last-child {
+    transform: none;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .access-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   スマートフォン対応 (〜 599px)
+========================================= */
+@media (max-width: 599px) {
+  html {
+    font-size: 15px;
+  }
+
+  section {
+    padding: 56px 0;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .global-nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background-color: rgba(42, 33, 28, 0.98);
+    border-bottom: 1px solid var(--border-wood);
+    padding: 16px 20px 24px;
+  }
+
+  .global-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav-list a {
+    display: block;
+    padding: 12px 8px;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .nav-list li:last-child a {
+    border-bottom: none;
+  }
+
+  .hero {
+    min-height: 68vh;
+    padding: 40px 16px;
+  }
+
+  .hero-content {
+    padding: 28px 20px;
+  }
+
+  .hero-title {
+    font-size: 1.55rem;
+  }
+
+  .section-title {
+    font-size: 1.55rem;
+  }
+
+  .concept-images {
+    grid-template-columns: 1fr;
+  }
+
+  .concept-images img {
+    height: 210px;
+  }
+
+  .concept-body {
+    padding: 24px 20px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-showcase {
+    height: 200px;
+  }
+
+  .info-card {
+    padding: 24px 18px;
+  }
+
+  .info-table th,
+  .info-table td {
+    display: block;
+    width: 100%;
+    padding: 6px 0;
+  }
+
+  .info-table th {
+    padding-top: 14px;
+    border-bottom: none;
+  }
+
+  .info-table td {
+    padding-bottom: 14px;
+  }
+
+  .contact-actions {
+    flex-direction: column;
+  }
+
+  .btn-mail,
+  .btn-copy {
+    width: 100%;
+  }
+}
